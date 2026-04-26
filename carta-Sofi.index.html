@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para la niña más linda 💜</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#c084fc,#9333ea,#7e22ce);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+padding:20px;
+}
+
+.container{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:25px;
+max-width:700px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+animation:fadeIn 2s ease;
+}
+
+h1{
+font-size:2.2rem;
+margin-bottom:15px;
+}
+
+p{
+font-size:1.15rem;
+line-height:1.8;
+margin-bottom:15px;
+}
+
+button{
+margin-top:20px;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:white;
+color:#7e22ce;
+font-size:1rem;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden{
+display:none;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0);}
+100%{transform:translateY(-10vh) scale(1.5);}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div id="inicio">
+<h1>Para la niña más linda 💜</h1>
+<p>Me alegro que lo hayas descifrado :)</p>
+<p>Toca el botón para leer algo especial...</p>
+<button onclick="mostrarCarta()">Abrir Carta</button>
+</div>
+
+<div id="carta" class="hidden">
+<h1>Sofi 💜</h1>
+
+<p>
+Bueno... solo quería decirte que durante todo este tiempo en el que nos hemos estado conociendo,
+me la he pasado increíble.
+</p>
+
+<p>
+Quiero agradecerte por todo lo que me has dado, de verdad me encanta todo de ti.
+Me encanta tu forma de ser.
+</p>
+
+<p>
+Me encantan esos momentos en los que me dices algo sobre cualquier cosa
+y cuando te digo que no lo conozco, me volteas a ver y me dices:
+<b>"¿En serio no sabeees?"</b> jajajaja 💜
+</p>
+
+<p>
+Me encanta cuando me cuentas chistes,
+me encanta cuando te preocupas por mí,
+me encantas tú, Sofi.
+</p>
+
+<p>
+Te amo en todos los universos ✨💜
+</p>
+
+</div>
+</div>
+
+<script>
+function mostrarCarta(){
+document.getElementById("inicio").classList.add("hidden");
+document.getElementById("carta").classList.remove("hidden");
+}
+
+function crearCorazon(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💜";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*3+5)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},8000);
+}
+
+setInterval(crearCorazon,500);
+</script>
+
+</body>
+</html>
